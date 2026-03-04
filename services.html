@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Services - Malawi Cancer Compass</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+    <div class="logo">
+        <img src="img/IMG-20260301-WA0003.jpg">
+    </div>
+<h1>Malawi Cancer Compass</h1>
+<div class="sidebar" id="sidebar">
+<nav>
+<a href="index.html">Home</a>
+<a href="about.html">About Us</a>
+<a href="services.html">Services</a>
+<a href="facilities.html">Facilities</a>
+<a href="donate.html">Donate</a>
+<a href="service-payment.html">Payment</a>
+<a href="contact.html">Contact</a>
+
+</nav>
+</div>
+<button class="menu-btn" onclick="toggleSidebar()">☰ </button>
+</header>
+
+<div class="cards">
+
+<div class="card" onclick="location.href='screening.html'">
+<h3>Screening</h3>
+<p>Early detection services for cancer.</p>
+</div>
+
+<div class="card" onclick="location.href='histopathology.html'">
+<h3>Histopathology</h3>
+<p>Laboratories for cancer diagnosis.</p>
+</div>
+
+<div class="card" onclick="location.href='oncology.html'">
+<h3>Oncology Treatment</h3>
+<p>Hospitals offering chemotherapy and other treatment.</p>
+</div>
+
+<div class="card" onclick="location.href='palliative.html'">
+<h3>Palliative Care</h3>
+<p>Support and comfort care services.</p>
+</div>
+
+<div class="card" onclick="location.href='organizations.html'">
+<h3>Organizations</h3>
+<p>Support groups and NGOs.</p>
+</div>
+
+<div class="card" onclick="location.href='costs.html'">
+<h3>Costs</h3>
+<p>Information about costs and transport.</p>
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 Malawi Cancer Compass</p>
+</footer>
+<script>
+// Sidebar toggle
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('active');}
+// Scroll to section
+function scrollToSection(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});}
+</script>
+
+</body>
+</html>

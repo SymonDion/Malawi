@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>About Us - Malawi Cancer Compass</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <img src="img/IMG-20260301-WA0003.jpg">
+    </div>
+<h1>Malawi Cancer Compass</h1>
+<div class="sidebar" id="sidebar">
+<nav>
+<a href="index.html">Home</a>
+<a href="about.html">About Us</a>
+<a href="services.html">Services</a>
+<a href="facilities.html">Facilities</a>
+<a href="donate.html">Donate</a>
+<a href="service-payment.html">Payment</a>
+<a href="contact.html">Contact</a>
+
+</nav>
+</div>
+<button class="menu-btn" onclick="toggleSidebar()">☰ </button>
+</header>
+
+<div class="section">
+<h2>About Malawi Cancer Compass</h2>
+<br>
+<p>Malawi Cancer Compass is a national information platform created to help people easily find cancer care services in Malawi.</p>
+<br>
+<p>Many patients and families do not know where to go for screening, diagnosis, treatment or support. This platform guides patients, health workers and service providers.</p>
+<br>
+<h3>Our Goals</h3>
+<ul>
+<li>Help people find cancer screening services.</li>
+<li>Provide information about laboratories and treatment centers.</li>
+<li>Support patient navigation.</li>
+<li>Educate the public about cancer in simple language.</li>
+</ul>
+<br>
+<img src="img/images (52).jpeg" width="300" class="side-image">
+
+</div>
+
+<footer>
+<p>© 2026 Malawi Cancer Compass</p>
+</footer>
+<script>
+// Sidebar toggle
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('active');}
+// Scroll to section
+function scrollToSection(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});}
+</script>
+</body>
+</html>

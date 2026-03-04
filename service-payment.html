@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Service Payment - Malawi Cancer Compass</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<style>
+body{
+    font-family: Arial, sans-serif;
+    margin:0;
+    background:#d6eafa;
+}
+header{
+    background:#01a0a5;
+    padding:15px;
+    color:white;
+    display:flex;
+    text-align: center;
+}
+
+.logo img{
+    width: 250px;
+    border-radius: 10px 50px;
+    padding: 0.5rem;
+    box-shadow: 0 3px 40px black;
+    border: 2px solid rgb(252, 253, 253);
+}
+header h1{
+    font-size:39px;
+}
+/* Sidebar */
+.sidebar{
+    position:fixed;
+    top:0;
+    left:-350px;
+    width:200px;
+    height:100%;
+    background:#111111ad;
+    color:#fff;
+    transition:.4s;
+    padding-top:100px;
+    z-index:2000;
+}
+.sidebar.active{
+    left:0;
+}
+.sidebar a{
+    display:block;
+    padding:15px ;
+    font-size:xx-large;
+    font-weight: bold;
+    color:#fff;
+    transition:.3s;
+}
+.sidebar a:hover{
+    background:#fcfafa;
+    color:#050505;
+    border-radius:6px;
+}
+.menu-btn{
+    font-size: 40px;
+    top:10px;
+    left:20px;
+    z-index:2100;
+    background:#fffeff05;
+    color:#030303;
+    font-weight: bold;
+    padding:10px 15px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    transition:.3s;
+}
+.menu-btn:hover{
+    background:#e7e7e700;
+    color: rgb(250, 248, 248);
+}
+
+
+.container{
+    max-width:750px;
+    margin:40px auto;
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+.container p{
+    padding: 1rem;
+    font-weight: bold;
+}
+input, select, textarea{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border-radius:6px;
+    border:1px solid #ccc;
+    font-size: 20px;
+    font-weight: bold;
+}
+button{
+    width:100%;
+    padding:14px;
+    background:#01343d;
+    color:white;
+    border:none;
+    border-radius:6px;
+    font-size:20px;
+    font-weight: bold;
+    cursor:pointer;
+}
+button:hover{
+    background:#01546d;
+}
+.success{
+    color:green;
+    margin-top:20px;
+    display:none;
+}
+.details-box{
+    background:#e3efff;
+    font-weight: bold;
+    padding:15px;
+    border-radius:8px;
+    font-size: larger;
+    margin-bottom:20px;
+}
+</style>
+</head>
+<body>
+<header>
+    <div class="logo">
+        <img src="img/IMG-20260301-WA0003.jpg">
+    </div>
+<h1>Malawi Cancer Compass</h1>
+<div class="sidebar" id="sidebar">
+<nav>
+<a href="index.html">Home</a>
+<a href="about.html">About Us</a>
+<a href="services.html">Services</a>
+<a href="facilities.html">Facilities</a>
+<a href="donate.html">Donate</a>
+<a href="service-payment.html">Payment</a>
+<a href="contact.html">Contact</a>
+
+</nav>
+</div>
+<button class="menu-btn" onclick="toggleSidebar()">☰ </button>
+</header>
+
+<div class="container">
+<h2>Pay for Cancer Services (MK)</h2>
+<div class="details-box" id="serviceDetails">
+Select a service to see features and costs.
+</div>
+<form id="serviceForm">
+<input type="text" id="name" placeholder="Full Name" required>
+<input type="email" id="email" placeholder="Email Address" required>
+<input type="tel" id="phone" placeholder="Phone Number (Mobile Money number)" required>
+<select id="serviceType" required>
+<option value="">Select Service</option>
+<option value="Screening">Cancer Screening (MK 5,000)</option>
+<option value="Histopathology">Histopathology Lab (MK 25,000)</option>
+<option value="Oncology">Oncology Consultation (MK 40,000)</option>
+<option value="Palliative">Palliative Care Visit (MK 15,000)</option>
+</select>
+<div id="extraQuestions"></div>
+<select id="paymentMethod" required>
+<option value="">Select Payment Method</option>
+<option value="Airtel Money">Airtel Money</option>
+<option value="TNM Mpamba">TNM Mpamba</option>
+<option value="Bank Card">Bank Card</option>
+</select>
+<button type="submit">Proceed to Payment</button>
+</form>
+<div class="success" id="successMessage">
+✅ Payment request submitted successfully. Receipt sent to your email.
+</div>
+</div>
+<script>
+(function(){
+emailjs.init("YOUR_PUBLIC_KEY");
+})();
+const serviceType = document.getElementById("serviceType");
+const serviceDetails = document.getElementById("serviceDetails");
+const extraQuestions = document.getElementById("extraQuestions");
+serviceType.addEventListener("change", function(){
+let selected = this.value;
+extraQuestions.innerHTML="";
+if(selected === "Screening"){
+serviceDetails.innerHTML = `
+<b>Features:</b><br>
+<br>• Cervical VIA screening<br>
+<br>• Breast examination<br>
+<br>• Basic consultation<br>
+<br><b>Cost:</b> MK 5,000
+`;
+extraQuestions.innerHTML = `
+<textarea placeholder="Have you previously been screened?"></textarea>
+`;
+}
+if(selected === "Histopathology"){
+serviceDetails.innerHTML = `
+<b>Features:</b><br>
+<br>• Tissue sample analysis<br>
+<br>• Lab report<br>
+<br>• Pathologist review<br>
+<br><b>Cost:</b> MK 25,000
+`;
+extraQuestions.innerHTML = `
+<input type="text" placeholder="Referring Facility Name">
+<textarea placeholder="Type of sample being sent"></textarea>
+`;
+}
+if(selected === "Oncology"){
+serviceDetails.innerHTML = `
+<b>Features:</b><br>
+<br>• Specialist consultation<br>
+<br>• Treatment plan discussion<br>
+<br>• Follow-up scheduling<br>
+<br><b>Cost:</b> MK 40,000
+`;
+extraQuestions.innerHTML = `
+<textarea placeholder="Briefly describe your diagnosis"></textarea>
+`;
+}
+if(selected === "Palliative"){
+serviceDetails.innerHTML = `
+<b>Features:</b><br>
+<br>• Pain management consultation<br>
+<br>• Home care guidance<br>
+<br>• Family counseling<br>
+<br><b>Cost:</b> MK 15,000
+`;
+extraQuestions.innerHTML = `
+<textarea placeholder="Describe patient's current condition"></textarea>
+`;
+}
+});
+document.getElementById("serviceForm").addEventListener("submit", function(e){
+e.preventDefault();
+let name = document.getElementById("name").value;
+let email = document.getElementById("email").value;
+let phone = document.getElementById("phone").value;
+let service = document.getElementById("serviceType").value;
+let payment = document.getElementById("paymentMethod").value;
+emailjs.send("YOUR_SERVICE_ID","YOUR_TEMPLATE_ID",{
+    to_email: email,
+    client_name: name,
+    service_type: service,
+    payment_method: payment,
+    phone_number: phone
+}).then(function(response){
+    document.getElementById("successMessage").style.display="block";
+    document.getElementById("serviceForm").reset();
+    serviceDetails.innerHTML="Select a service to see features and costs.";
+}, function(error){
+    alert("Payment System coming soon.");
+});
+});
+
+
+
+
+
+
+
+
+
+
+// Sidebar toggle
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('active');}
+// Scroll to section
+function scrollToSection(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});}
+
+</script>
+</body>
+</html>

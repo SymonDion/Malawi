@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Malawi Cancer Compass</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script>
+(function(){
+emailjs.init("YOUR_PUBLIC_KEY");
+})();
+</script>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <img src="img/IMG-20260301-WA0003.jpg">
+    </div>
+<h1>Malawi Cancer Compass</h1>
+<div class="sidebar" id="sidebar">
+<nav>
+<a href="index.html">Home</a>
+<a href="about.html">About Us</a>
+<a href="services.html">Services</a>
+<a href="facilities.html">Facilities</a>
+<a href="donate.html">Donate</a>
+<a href="service-payment.html">Payment</a>
+<a href="contact.html">Contact</a>
+
+</nav>
+</div>
+<button class="menu-btn" onclick="toggleSidebar()">☰ </button>
+</header>
+
+<div class="hero">
+<h2>Find Cancer Care Services in Malawi</h2>
+<div class="search-box">
+<input type="text" id="searchInput" placeholder="🔍Search services (e.g. cervical, breast, lab)">
+<button onclick="searchServices()">Search</button>
+<button onclick="nearLocation()">Near Location</button>
+</div>
+
+<!-- Results will appear here -->
+<div id="results" class="section"></div>
+<div class="cards">
+
+<div class="card" onclick="location.href='screening.html'">
+<h3>🩺 Screening</h3>
+<p>M 5:000</p>
+</div>
+
+<div class="card" onclick="location.href='histopathology.html'">
+<h3>🧪 Histopathology</h3>
+<p>M 20:000-90-000</p>
+</div>
+
+<div class="card" onclick="location.href='oncology.html'">
+<h3>💊 Oncology Treatment</h3>
+<p>Hospitals providing cancer treatment.</p>
+</div>
+
+<div class="card" onclick="location.href='palliative.html'">
+<h3>❤️ Palliative Care</h3>
+<p>Supportive and rehabilitation care services.</p>
+</div>
+
+<div class="card" onclick="location.href='organizations.html'">
+   
+    <h3>🏥 Organizations</h3>
+<p>NGOs and cancer support groups.</p>
+</div>
+
+<div class="card" onclick="location.href='costs.html'">
+<h3>💰 Costs</h3>
+<p>Sample transport and patient travel costs.</p>
+</div>
+
+<div class="card" onclick="location.href='education.html'">
+<h3>📚 Education</h3>
+<p>Learn about cancer and treatment.</p>
+</div>
+
+<div class="card" onclick="location.href='navigation.html'">
+<h3>🧭 Patient Navigation</h3>
+<p>Get help on where to go and what to do.</p>
+</div>
+
+</div>
+<div class="section1">
+<h2>Recent News</h2>
+<p>- New HPV vaccination campaign launched in Malawi.</p>
+<p>- Research on breast cancer awareness in rural districts.</p>
+<p>- Government expanding cancer screening programs.</p>
+</div>
+
+<footer>
+<p>© 2026 Malawi Cancer Compass</p>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

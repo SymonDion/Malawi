@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Education - Malawi Cancer Compass</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <img src="img/IMG-20260301-WA0003.jpg">
+    </div>
+<h1>Malawi Cancer Compass</h1>
+<div class="sidebar" id="sidebar">
+<nav>
+<a href="index.html">Home</a>
+<a href="about.html">About Us</a>
+<a href="services.html">Services</a>
+<a href="facilities.html">Facilities</a>
+<a href="donate.html">Donate</a>
+<a href="service-payment.html">Payment</a>
+<a href="contact.html">Contact</a>
+
+</nav>
+</div>
+<button class="menu-btn" onclick="toggleSidebar()">☰ </button>
+</header>
+
+<div class="section">
+<h2>What is Cancer?</h2>
+<p>Cancer is a disease where body cells grow in an abnormal way. These cells can form a lump called a tumor and may spread to other parts of the body.</p>
+
+<h2>Causes and Risk Factors</h2>
+<p>Some cancers are caused by infections like HPV, smoking, alcohol, family history, unhealthy diet, and lack of screening.</p>
+
+<h2>Cancer in Malawi</h2>
+<p>The most common cancers in Malawi are cervical cancer, breast cancer, Kaposi sarcoma and prostate cancer.</p>
+
+<h2>Common Misconceptions</h2>
+<p>- Cancer is not caused by witchcraft.<br>
+- Cancer is not always a death sentence.<br>
+- Early screening can save lives.</p>
+
+</div>
+<div class="body">
+    <img src="img/images (49).jpeg" width="100%">
+</div>
+<footer>
+<p>© 2026 Malawi Cancer Compass</p>
+</footer>
+<script>
+// Sidebar toggle
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('active');}
+// Scroll to section
+function scrollToSection(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});}
+</script>
+
+</body>
+</html>
